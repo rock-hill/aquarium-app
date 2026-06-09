@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+:root {
+  --background: #e0f2fe;
+  --foreground: #1e3a5f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  font-family:
+    var(--font-geist-sans), "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+    "Noto Sans JP", Meiryo, sans-serif;
+}
+
+/* === 空ゾーン：雲が横へゆっくり流れる === */
+@keyframes cloud-drift {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(110vw); }
+}
+
+/* === 空ゾーン：鳥の翼が羽ばたく（移動はJS rAF） === */
+@keyframes bird-flap {
+  0%, 100% { transform: scaleY(1); }
+  50%       { transform: scaleY(-0.4); }
+}
+
+/* === 水中：クラゲの傘が脈打つ === */
+@keyframes jelly-pulse {
+  0%, 100% { transform: scaleY(1) scaleX(1); }
+  50%       { transform: scaleY(0.82) scaleX(1.1); }
+}
+
+/* === 水中：メッセージ表示中のふわふわ === */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%       { transform: translateY(-10px) rotate(2deg); }
+}
+
+/* === 水中：ヒレ・尾の微揺れ === */
+@keyframes fin-sway {
+  0%, 100% { transform: rotate(-8deg); }
+  50%       { transform: rotate(8deg); }
+}
+
+/* === 水中：光のゆらめき（caustics） === */
+@keyframes caustics {
+  0%, 100% { opacity: 0.18; transform: scaleX(1) translateY(0); }
+  33%       { opacity: 0.32; transform: scaleX(1.08) translateY(-4px); }
+  66%       { opacity: 0.22; transform: scaleX(0.94) translateY(3px); }
+}
+
+/* === 水中：泡が底から昇る === */
+@keyframes rise {
+  0%   { transform: translateY(0) scale(0.8); opacity: 0; }
+  15%  { opacity: 0.5; }
+  100% { transform: translateY(-340px) scale(1.2); opacity: 0; }
+}
+
+/* === 水中：光の粒が漂う === */
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: translateY(0) scale(0.6); }
+  50%       { opacity: 0.7; transform: translateY(-12px) scale(1); }
+}
+
+/* === 水中：水草がゆらゆら === */
+@keyframes seaweed-sway {
+  0%, 100% { transform: rotate(-6deg) translateX(0); }
+  50%       { transform: rotate(6deg) translateX(2px); }
+}
+
+/* === ユーティリティクラス === */
+.animate-cloud-drift { animation: cloud-drift linear infinite; }
+.animate-bird-flap   { animation: bird-flap 0.4s ease-in-out infinite; }
+.animate-jelly-pulse { animation: jelly-pulse 1.8s ease-in-out infinite; transform-origin: center top; }
+.animate-float       { animation: float 4s ease-in-out infinite; }
+.animate-fin-sway    { animation: fin-sway 1.6s ease-in-out infinite; }
+.animate-caustics    { animation: caustics ease-in-out infinite; }
+.animate-rise        { animation: rise linear infinite; }
+.animate-sparkle     { animation: sparkle ease-in-out infinite; }
+.animate-seaweed     { animation: seaweed-sway ease-in-out infinite; }
+
+/* === 水草が底から成長する === */
+@keyframes plant-grow {
+  from { transform: scaleY(0.04); opacity: 0.15; }
+  to   { transform: scaleY(1);    opacity: 1; }
+}
+.animate-plant-grow {
+  animation: plant-grow ease-out forwards;
+  transform-origin: center bottom;
+}
+
+/* === 群れ：小魚がわずかに上下しながら漂う（drift と組み合わせる） === */
+@keyframes school-bob {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+.animate-school-bob { animation: school-bob ease-in-out infinite; }
+
+/* === アクセシビリティ：動きを減らす設定 === */
+@media (prefers-reduced-motion: reduce) {
+  .animate-cloud-drift,
+  .animate-bird-flap,
+  .animate-jelly-pulse,
+  .animate-float,
+  .animate-fin-sway,
+  .animate-caustics,
+  .animate-rise,
+  .animate-sparkle,
+  .animate-seaweed,
+  .animate-school-bob {
+    animation: none;
+  }
+}
